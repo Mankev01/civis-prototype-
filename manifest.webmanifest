@@ -1,0 +1,31 @@
+{
+ "id": "./?app=civis-proto",
+ "name": "CIVIS",
+ "short_name": "CIVIS",
+ "description": "Prototype de test : vos documents, vos démarches et votre QR, comme dans l'application.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#2A0866",
+ "theme_color": "#2A0866",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
