@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1530">
+<title>Prototypes CIVIS</title>
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#F4F2F8;color:#1B1A22;font:400 16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#2A0866,#5B27A5);color:#fff;padding:40px 24px 72px;text-align:center}
+header img{width:56px;height:56px;border-radius:14px}
+header h1{margin:14px 0 6px;font:800 28px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+header p{margin:0 auto;max-width:520px;opacity:.85;font-size:15px}
+main{flex:1;width:100%;max-width:880px;margin:-44px auto 0;padding:0 20px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:22px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(42,8,102,.10);transition:transform .15s ease,box-shadow .15s ease}
+a.card:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(42,8,102,.16)}
+a.card:active{transform:scale(.99)}
+.ic{width:64px;height:64px;border-radius:16px;display:block}
+.who{font:700 12px/16px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#77738A}
+a.card h2{margin:0;font:800 22px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+a.card p{margin:0;color:#5E5B68;font-size:15px}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;height:50px;border-radius:25px;font:700 16px Inter,system-ui,sans-serif;color:#fff}
+.civ .go{background:linear-gradient(135deg,#3D0989,#5B27A5 48%,#9B3FB0)}
+.enf .go{background:#161C2F;color:#F4C430}
+footer{text-align:center;color:#77738A;font-size:13px;padding:0 20px 28px}
+footer a{color:#5B27A5}
+</style>
+</head><body>
+<header><img src="icon-192.png" alt=""><h1>Prototypes CIVIS</h1><p>Le registre des véhicules de Kinshasa, côté conducteur et côté agent de contrôle. Données fictives : tout se passe dans votre navigateur.</p></header>
+<main>
+<a class="card civ" href="civis/"><img class="ic" src="icon-192.png" alt=""><span class="who">Conducteur et propriétaire</span><h2>Application CIVIS</h2><p>Documents du véhicule, démarches et paiements, QR à présenter au contrôle, fiches de contrôle reçues.</p><span class="go">Ouvrir CIVIS</span></a>
+<a class="card enf" href="enforce/"><img class="ic" src="enforce-icon.png" alt=""><span class="who">Agent de contrôle</span><h2>CIVIS Enforce</h2><p>Prise de service, contrôle par le QR ou la plaque, identification du véhicule, fiche signée et reçu.</p><span class="go">Ouvrir Enforce</span></a>
+</main>
+<footer>Chaque application s'installe séparément depuis sa page. · <a href="verif/">Vérifier un document</a></footer>
+<script>
+// l'ancienne version installait CIVIS à la racine : on retire son service worker pour que cette page s'affiche
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (new URL(r.scope).pathname === location.pathname.replace(/[^/]*$/, '')) r.unregister(); })).catch(() => {});
+</script>
+</body></html>
